@@ -74,6 +74,10 @@ inputs:
     description: 'Fireworks AI API key. Used when the main or aux model names fireworks-ai.'
     required: false
     default: ''
+  mistral-api-key:
+    description: 'Mistral API key. Used when the main or aux model names mistral.'
+    required: false
+    default: ''
   mimo-api-key:
     description: 'Xiaomi MiMo Token Plan API key (tp-… / sk-…). Used when the main or aux model names xiaomi-token-plan-sgp.'
     required: false
@@ -247,6 +251,7 @@ runs:
     INPUT_KIMI-API-KEY: ${{ inputs.kimi-api-key }}
     INPUT_XAI-API-KEY: ${{ inputs.xai-api-key }}
     INPUT_FIREWORKS-API-KEY: ${{ inputs.fireworks-api-key }}
+    INPUT_MISTRAL-API-KEY: ${{ inputs.mistral-api-key }}
     INPUT_MIMO-API-KEY: ${{ inputs.mimo-api-key }}
     INPUT_TOKENROUTER-API-KEY: ${{ inputs.tokenrouter-api-key }}
     INPUT_DEVIN-WINDSURF-API-KEY: ${{ inputs.devin-windsurf-api-key }}
