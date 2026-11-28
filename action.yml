@@ -75,7 +75,7 @@ inputs:
     required: false
     default: ''
   mistral-api-key:
-    description: 'Mistral API key. Used when the main or aux model names mistral. Accepts a comma-separated list: each run reads the included API allowance of every key and picks the one with the most left (a spent key only when pay-as-you-go bills on), logging each key first; unreadable usage falls back to the first key.'
+    description: 'Mistral API key. Used when the main or aux model names mistral. Accepts a comma-separated list: each run reads the included API allowance of every key, logs it, and picks the one with the most left. Once every readable allowance is spent it picks a key with pay-as-you-go on, then a key whose usage could not be read, then the first key.'
     required: false
     default: ''
   mimo-api-key:
