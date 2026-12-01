@@ -155,8 +155,6 @@ jobs:
           poolside-api-key: ${{ secrets.POOLSIDE_API_KEY }}
           qoder-token: ${{ secrets.QODER_PERSONAL_ACCESS_TOKEN }}
           dim-auth: ${{ secrets.DIM_AUTH_BUNDLE }}
-          enable-context7: auto
-          context7-api-key: ${{ secrets.CONTEXT7_API_KEY }}
           # Recall/precision controls (defaults shown): one general pass,
           # findings adversarially verified before posting.
           review-passes: '1'
@@ -248,8 +246,6 @@ final sign-off with a stronger model than the auto-review default:
 | `grok-auth`                  | No       | —                     | Grok account auth (contents of `~/.grok/auth.json`); preferred over `xai-api-key` when `grok` is selected                                                                                                                                                                                                                                                             |
 | `kilo-auth`                  | No       | —                     | Kilo CLI auth (contents of `~/.local/share/kilo/auth.json`); used when the main or aux model names `kilo`                                                                                                                                                                                                                                                             |
 | `dim-auth`                   | No       | —                     | DimAgent CLI auth — the bundle printed by `npm run dim:bundle` in [pgup-ai/jbot-review](https://github.com/pgup-ai/jbot-review) (`auth.json` plus the pruned provider store); used when the main or aux model names `dim`                                                                                                                                                                                                                    |
-| `enable-context7`            | No       | `auto`                | Use Context7 MCP for external contract changes; `auto`, `true`, or `false`                                                                                                                                                                                                                                                                                            |
-| `context7-api-key`           | No       | —                     | Optional Context7 key for reliable CI docs lookup                                                                                                                                                                                                                                                                                                                     |
 | `github-token`               | Yes      | `${{ github.token }}` | Token for posting the review                                                                                                                                                                                                                                                                                                                                          |
 | `thread-resolution-token`    | No       | —                     | Optional token for resolving threads and minimizing completed reviews                                                                                                                                                                                                                                                                                                 |
 | `pr-number`                  | No       | —                     | PR number for manual `workflow_dispatch` runs                                                                                                                                                                                                                                                                                                                         |
@@ -408,12 +404,6 @@ with:
   opencode-api-key: ${{ secrets.OPENCODE_API_KEY }}
   github-token: ${{ secrets.GITHUB_TOKEN }}
 ```
-
-Set `enable-context7: auto` and pass `context7-api-key` from
-`secrets.CONTEXT7_API_KEY` to let the review agent verify current docs when the
-PR changes external API, SDK, framework, CLI, cloud-service, or GitHub Actions
-usage. Context7 is skipped for ordinary business-logic changes, and Context7
-MCP failures are non-blocking.
 
 When jbot verifies a prior finding is fixed, it posts an addressed reply and
 then attempts to resolve the GitHub review thread. Some `GITHUB_TOKEN`
