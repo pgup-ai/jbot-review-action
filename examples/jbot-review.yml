@@ -281,6 +281,7 @@ jobs:
           fireworks-api-key: ${{ secrets.FIREWORKS_API_KEY }}
           mistral-api-key: ${{ secrets.MISTRAL_API_KEY }}
           mimo-api-key: ${{ secrets.MIMO_API_KEY }}
+          ai-gateway-api-key: ${{ secrets.AI_GATEWAY_API_KEY }}
           tokenrouter-api-key: ${{ secrets.TOKENROUTER_API_KEY }}
           devin-windsurf-api-key: ${{ secrets.DEVIN_WINDSURF_API_KEY }}
           commandcode-access-key: ${{ secrets.COMMANDCODE_ACCESS_KEY }}
